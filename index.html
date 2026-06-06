@@ -1,0 +1,459 @@
+<!-- KALKULATOR TANGGAL JADIAN -->
+<div class="love-calculator">
+
+  <div class="love-card">
+
+    <h1>💖 Kalkulator Tanggal Jadian</h1>
+
+    <p class="desc">
+
+    <div class="input-group">
+      <label>Nama Kamu</label>
+      <input type="text" id="yourName" placeholder="Contoh: Ahmad">
+    </div>
+
+    <div class="input-group">
+      <label>Nama Pasangan</label>
+      <input type="text" id="partnerName" placeholder="Contoh: Siti">
+    </div>
+
+    <div class="input-group">
+      <label>Tanggal Jadian</label>
+      <input type="date" id="relationshipDate">
+    </div>
+
+    <button onclick="calculateRelationship()">
+      💕 Hitung Sekarang
+    </button>
+
+    <div id="result" class="result-box" style="display:none;">
+
+      <h2 id="coupleNames"></h2>
+
+      <div class="result-item">
+        <span>Tanggal Jadian</span>
+        <strong id="startDate"></strong>
+      </div>
+
+      <div class="result-item">
+        <span>Lama Hubungan</span>
+        <strong id="relationshipAge"></strong>
+      </div>
+
+      <div class="result-item">
+        <span>Total Hari Bersama</span>
+        <strong id="totalDays"></strong>
+      </div>
+
+      <div class="result-item">
+        <span>Total Minggu Bersama</span>
+        <strong id="totalWeeks"></strong>
+      </div>
+
+      <div class="result-item">
+        <span>Total Bulan Bersama</span>
+        <strong id="totalMonths"></strong>
+      </div>
+
+      <div class="result-item">
+        <span>Anniversary Berikutnya</span>
+        <strong id="nextAnniversary"></strong>
+      </div>
+
+      <div class="result-item">
+        <span>Countdown Anniversary</span>
+        <strong id="countdown"></strong>
+      </div>
+
+      <div class="message" id="loveMessage"></div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<style>
+.love-calculator{
+max-width:800px;
+margin:30px auto;
+font-family:Arial,sans-serif;
+}
+
+.love-card{
+background:#fff;
+padding:35px;
+border-radius:25px;
+box-shadow:0 10px 30px rgba(255,105,180,.15);
+border:2px solid #ffd4e5;
+}
+
+.love-card h1{
+text-align:center;
+color:#ff4f87;
+margin-bottom:15px;
+}
+
+.desc{
+text-align:center;
+line-height:1.8;
+margin-bottom:25px;
+color:#666;
+}
+
+.input-group{
+margin-bottom:18px;
+}
+
+.input-group label{
+display:block;
+margin-bottom:8px;
+font-weight:600;
+color:#d63384;
+}
+
+.input-group input{
+width:100%;
+padding:14px;
+border:2px solid #ffd4e5;
+border-radius:12px;
+font-size:15px;
+}
+
+.input-group input:focus{
+outline:none;
+border-color:#ff4f87;
+}
+
+button{
+width:100%;
+padding:15px;
+border:none;
+border-radius:12px;
+background:linear-gradient(135deg,#ff4f87,#ff7eb3);
+color:#fff;
+font-size:18px;
+font-weight:700;
+cursor:pointer;
+}
+
+button:hover{
+opacity:.9;
+}
+
+.result-box{
+margin-top:25px;
+background:#fff8fb;
+padding:25px;
+border-radius:20px;
+border:1px solid #ffd4e5;
+}
+
+.result-box h2{
+text-align:center;
+color:#ff4f87;
+margin-bottom:20px;
+}
+
+.result-item{
+display:flex;
+justify-content:space-between;
+padding:12px 0;
+border-bottom:1px solid #f2d6e2;
+}
+
+.result-item:last-child{
+border-bottom:none;
+}
+
+.result-item span{
+color:#555;
+}
+
+.result-item strong{
+color:#d63384;
+}
+
+.message{
+margin-top:20px;
+padding:15px;
+background:#fff;
+border-radius:12px;
+border:1px solid #ffd4e5;
+line-height:1.8;
+text-align:center;
+color:#444;
+}
+
+@media(max-width:768px){
+
+.result-item{
+flex-direction:column;
+gap:5px;
+}
+
+.love-card{
+padding:20px;
+}
+
+}
+</style>
+
+<script>
+function calculateRelationship(){
+
+const yourName =
+document.getElementById('yourName').value || 'Kamu';
+
+const partnerName =
+document.getElementById('partnerName').value || 'Pasangan';
+
+const relationshipDate =
+document.getElementById('relationshipDate').value;
+
+if(!relationshipDate){
+alert('Silakan pilih tanggal jadian.');
+return;
+}
+
+const startDate = new Date(relationshipDate);
+const today = new Date();
+
+let years =
+today.getFullYear() - startDate.getFullYear();
+
+let months =
+today.getMonth() - startDate.getMonth();
+
+let days =
+today.getDate() - startDate.getDate();
+
+if(days < 0){
+months--;
+const prevMonth =
+new Date(today.getFullYear(),today.getMonth(),0);
+
+days += prevMonth.getDate();
+}
+
+if(months < 0){
+years--;
+months += 12;
+}
+
+const diffTime =
+today.getTime() - startDate.getTime();
+
+const totalDays =
+Math.floor(diffTime / (1000*60*60*24));
+
+const totalWeeks =
+Math.floor(totalDays / 7);
+
+const totalMonths =
+(years * 12) + months;
+
+let nextAnniversary =
+new Date(
+today.getFullYear(),
+startDate.getMonth(),
+startDate.getDate()
+);
+
+if(nextAnniversary < today){
+nextAnniversary.setFullYear(
+today.getFullYear() + 1
+);
+}
+
+const countdown =
+Math.ceil(
+(nextAnniversary - today) /
+(1000*60*60*24)
+);
+
+const options = {
+day:'numeric',
+month:'long',
+year:'numeric'
+};
+
+document.getElementById('coupleNames').innerHTML =
+`❤️ ${yourName} & ${partnerName} ❤️`;
+
+document.getElementById('startDate').innerHTML =
+startDate.toLocaleDateString('id-ID',options);
+
+document.getElementById('relationshipAge').innerHTML =
+`${years} Tahun ${months} Bulan ${days} Hari`;
+
+document.getElementById('totalDays').innerHTML =
+totalDays.toLocaleString('id-ID') + ' Hari';
+
+document.getElementById('totalWeeks').innerHTML =
+totalWeeks.toLocaleString('id-ID') + ' Minggu';
+
+document.getElementById('totalMonths').innerHTML =
+totalMonths.toLocaleString('id-ID') + ' Bulan';
+
+document.getElementById('nextAnniversary').innerHTML =
+nextAnniversary.toLocaleDateString('id-ID',options);
+
+document.getElementById('countdown').innerHTML =
+countdown + ' Hari Lagi';
+
+document.getElementById('loveMessage').innerHTML =
+`💖 ${yourName} dan ${partnerName} telah bersama selama ${years} tahun ${months} bulan ${days} hari. Semoga hubungan kalian selalu dipenuhi cinta, kebahagiaan, dan kenangan indah setiap harinya.`;
+
+document.getElementById('result').style.display='block';
+}
+</script>
+<section class="seo-content">
+
+<h2>Apa Itu Kalkulator Tanggal Jadian?</h2>
+
+<p>Kalkulator Tanggal Jadian adalah alat online yang membantu Anda menghitung berapa lama hubungan telah berlangsung sejak tanggal jadian. Dengan memasukkan tanggal pertama kali Anda dan pasangan resmi bersama, sistem akan menghitung usia hubungan secara otomatis dalam tahun, bulan, minggu, dan hari.</p>
+
+<p>Alat ini sangat populer di kalangan pasangan yang ingin mengetahui perjalanan cinta mereka secara lebih detail. Selain menghitung lama hubungan, kalkulator ini juga dapat membantu Anda mengetahui anniversary berikutnya dan berapa hari lagi menuju hari spesial tersebut.</p>
+
+<h2>Mengapa Menggunakan Kalkulator Tanggal Jadian?</h2>
+
+<p>Mengetahui usia hubungan bukan hanya tentang angka. Bagi banyak pasangan, setiap hari yang telah dilalui bersama merupakan bagian penting dari perjalanan cinta mereka. Dengan mengetahui lama hubungan, Anda dapat lebih menghargai waktu yang telah dihabiskan bersama pasangan.</p>
+
+<ul>
+<li>Menghitung usia hubungan secara otomatis.</li>
+<li>Mengetahui total hari bersama pasangan.</li>
+<li>Melihat total minggu dan bulan hubungan.</li>
+<li>Mengetahui anniversary berikutnya.</li>
+<li>Menghitung countdown menuju anniversary.</li>
+<li>Membuat momen romantis menjadi lebih berkesan.</li>
+</ul>
+
+<h2>Bagaimana Cara Kerja Kalkulator Tanggal Jadian?</h2>
+
+<p>Kalkulator ini membandingkan tanggal jadian yang Anda masukkan dengan tanggal saat ini. Sistem kemudian menghitung selisih waktu dan menampilkan hasilnya dalam berbagai format yang mudah dipahami.</p>
+
+<p>Hasil perhitungan biasanya mencakup tahun, bulan, minggu, hari, serta informasi tambahan seperti total hari bersama dan waktu menuju anniversary berikutnya.</p>
+
+<h2>Cara Menggunakan Kalkulator Tanggal Jadian</h2>
+
+<ol>
+<li>Masukkan nama Anda.</li>
+<li>Masukkan nama pasangan.</li>
+<li>Pilih tanggal jadian.</li>
+<li>Klik tombol Hitung Sekarang.</li>
+<li>Lihat hasil perhitungan yang muncul.</li>
+</ol>
+
+<p>Dalam beberapa detik, sistem akan menampilkan usia hubungan secara lengkap. Anda juga dapat membagikan hasil tersebut kepada pasangan atau teman.</p>
+
+<h2>Manfaat Mengetahui Lama Hubungan</h2>
+
+<p>Banyak pasangan menggunakan informasi usia hubungan sebagai pengingat akan perjalanan cinta mereka. Dengan mengetahui jumlah hari yang telah dilalui bersama, pasangan dapat lebih menghargai setiap momen yang telah mereka lewati.</p>
+
+<p>Informasi ini juga sering digunakan untuk merencanakan perayaan anniversary, membuat konten media sosial, atau sekadar mengenang kenangan indah yang pernah dialami bersama pasangan.</p>
+
+<h2>Milestone Hubungan yang Sering Dirayakan</h2>
+
+<h3>100 Hari Bersama</h3>
+<p>Seratus hari bersama sering dianggap sebagai pencapaian pertama yang layak dirayakan oleh pasangan muda.</p>
+
+<h3>6 Bulan Pacaran</h3>
+<p>Setengah tahun bersama menunjukkan bahwa hubungan telah berkembang dan semakin stabil.</p>
+
+<h3>1 Tahun Anniversary</h3>
+<p>Anniversary pertama merupakan salah satu momen paling berkesan bagi banyak pasangan.</p>
+
+<h3>2 Hingga 5 Tahun Bersama</h3>
+<p>Pada tahap ini, hubungan biasanya telah melewati banyak pengalaman yang memperkuat ikatan antara kedua pasangan.</p>
+
+<h3>10 Tahun dan Lebih</h3>
+<p>Mencapai satu dekade bersama merupakan pencapaian luar biasa yang layak dirayakan.</p>
+
+<h2>Mengapa Anniversary Penting?</h2>
+
+<p>Anniversary adalah kesempatan untuk mengenang hari ketika hubungan dimulai. Merayakan anniversary dapat membantu memperkuat hubungan dan menciptakan kenangan baru yang lebih indah.</p>
+
+<p>Banyak pasangan memanfaatkan momen ini untuk memberikan hadiah, makan malam romantis, atau melakukan perjalanan bersama.</p>
+
+<h2>Kalkulator Tanggal Jadian untuk Pasangan Menikah</h2>
+
+<p>Meskipun dikenal sebagai alat untuk menghitung lama pacaran, kalkulator ini juga dapat digunakan untuk menghitung usia pernikahan. Anda hanya perlu memasukkan tanggal pernikahan sebagai tanggal awal hubungan.</p>
+
+<p>Dengan demikian, pasangan suami istri juga dapat mengetahui berapa lama mereka telah menikah dan berapa hari lagi menuju anniversary pernikahan berikutnya.</p>
+
+<h2>Keunggulan Kalkulator Tanggal Jadian</h2>
+
+<ul>
+<li>Gratis digunakan.</li>
+<li>Tidak memerlukan registrasi.</li>
+<li>Tampilan sederhana dan mudah digunakan.</li>
+<li>Perhitungan cepat dan akurat.</li>
+<li>Mendukung perangkat mobile dan desktop.</li>
+<li>Menampilkan countdown anniversary.</li>
+<li>Menghitung total hari, minggu, dan bulan bersama.</li>
+</ul>
+
+<h2>FAQ</h2>
+
+<h3>Apakah Kalkulator Tanggal Jadian Gratis?</h3>
+<p>Ya, alat ini dapat digunakan secara gratis tanpa biaya apa pun.</p>
+
+<h3>Apakah Saya Harus Membuat Akun?</h3>
+<p>Tidak. Anda dapat langsung menggunakan alat ini tanpa registrasi.</p>
+
+<h3>Bisakah Digunakan di Smartphone?</h3>
+<p>Tentu. Alat ini dirancang agar dapat digunakan dengan nyaman di smartphone maupun desktop.</p>
+
+<h3>Apakah Data Saya Disimpan?</h3>
+<p>Tidak. Informasi yang dimasukkan hanya digunakan untuk melakukan perhitungan dan tidak disimpan.</p>
+
+<h3>Bisakah Digunakan untuk Menghitung Usia Pernikahan?</h3>
+<p>Ya. Anda cukup memasukkan tanggal pernikahan untuk menghitung usia pernikahan.</p>
+
+<h2>Kesimpulan</h2>
+
+<p>Kalkulator Tanggal Jadian adalah alat yang praktis untuk mengetahui berapa lama hubungan telah berlangsung. Dengan fitur perhitungan usia hubungan, total hari bersama, dan countdown anniversary, alat ini membantu pasangan merayakan setiap momen penting dalam perjalanan cinta mereka.</p>
+
+<p>Masukkan tanggal jadian Anda sekarang dan lihat berapa lama perjalanan cinta yang telah dilalui bersama pasangan tercinta.</p>
+
+</section>
+
+<style>
+.seo-content{
+max-width:900px;
+margin:50px auto;
+background:#fff;
+padding:35px;
+border-radius:20px;
+line-height:1.9;
+box-shadow:0 5px 25px rgba(0,0,0,.08);
+}
+
+.seo-content h2{
+color:#e91e63;
+margin-top:30px;
+margin-bottom:15px;
+}
+
+.seo-content h3{
+color:#ff4f87;
+margin-top:20px;
+margin-bottom:10px;
+}
+
+.seo-content p{
+margin-bottom:15px;
+color:#444;
+}
+
+.seo-content ul,
+.seo-content ol{
+padding-left:25px;
+margin-bottom:20px;
+}
+
+.seo-content li{
+margin-bottom:8px;
+}
+</style>
